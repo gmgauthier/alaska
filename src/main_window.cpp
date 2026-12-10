@@ -2,6 +2,7 @@
 
 #include "main_window.hpp"
 #include "about_dialog.hpp"
+#include "deck_dialog.hpp"
 #include "options_dialog.hpp"
 #include "paths.hpp"
 #include "rules_dialog.hpp"
@@ -44,6 +45,8 @@ MainWindow::MainWindow()
   add_accel_group(accel_);
 
   settings_.load();
+  if (settings_.have_size)
+    resize(settings_.width, settings_.height);
   load_css();
   build_menu();
 
@@ -64,6 +67,8 @@ MainWindow::MainWindow()
 
   table_.start(settings_.options, settings_.have_vegas, settings_.vegas_score);
   show_all();
+  if (settings_.have_position)
+    move(settings_.x, settings_.y);
   refresh_status();
 }
 
@@ -110,7 +115,7 @@ void MainWindow::build_menu()
   undo_->set_sensitive(table_.can_undo());
   table_.signal_changed().connect(sigc::mem_fun(*this, &MainWindow::on_table_changed));
   game->append(*Gtk::manage(new Gtk::SeparatorMenuItem()));
-  add_item(*game, "_Deck…", [] {})->set_sensitive(false);
+  add_item(*game, "_Deck…", sigc::mem_fun(*this, &MainWindow::on_deck));
   add_item(*game, "_Options…", sigc::mem_fun(*this, &MainWindow::on_options));
   game->append(*Gtk::manage(new Gtk::SeparatorMenuItem()));
   add_item(*game, "E_xit", sigc::mem_fun(*this, &MainWindow::on_quit));
@@ -126,11 +131,30 @@ void MainWindow::build_menu()
 void MainWindow::on_deal()
 {
   table_.deal();
+  table_.grab_focus();
 }
 
 void MainWindow::on_undo()
 {
   table_.undo();
+  table_.grab_focus();
+}
+
+void MainWindow::on_deck()
+{
+  const int previous = table_.options().back;
+  DeckDialog dialog(*this, previous, table_.options().timed);
+  dialog.signal_picked().connect([this](int back) { table_.set_back(back); });
+  int chosen = previous;
+  if (!dialog.edit(chosen)) {
+    table_.set_back(previous);
+    persist();
+    table_.grab_focus();
+    return;
+  }
+  table_.set_back(chosen);
+  persist();
+  table_.grab_focus();
 }
 
 void MainWindow::on_options()
@@ -141,6 +165,7 @@ void MainWindow::on_options()
     return;
   table_.apply_options(next);
   persist();
+  table_.grab_focus();
 }
 
 void MainWindow::on_table_changed()
@@ -179,6 +204,55 @@ void MainWindow::refresh_status()
     status_rule_.hide();
     status_.hide();
   }
+}
+
+void MainWindow::remember_place()
+{
+  int wide = 0;
+  int high = 0;
+  int left = 0;
+  int top = 0;
+  get_size(wide, high);
+  get_position(left, top);
+  if (wide >= 480 && high >= 360 && wide <= 8000 && high <= 8000) {
+    settings_.have_size = true;
+    settings_.width = wide;
+    settings_.height = high;
+  }
+  if (left >= -8000 && left <= 16000 && top >= -8000 && top <= 16000) {
+    settings_.have_position = true;
+    settings_.x = left;
+    settings_.y = top;
+  }
+}
+
+void MainWindow::save_place()
+{
+  remember_place();
+  persist();
+}
+
+bool MainWindow::on_configure_event(GdkEventConfigure* event)
+{
+  const bool result = Gtk::Window::on_configure_event(event);
+  remember_place();
+  if (place_timer_.connected())
+    place_timer_.disconnect();
+  place_timer_ = Glib::signal_timeout().connect(
+      [this] {
+        persist();
+        return false;
+      },
+      400);
+  return result;
+}
+
+bool MainWindow::on_delete_event(GdkEventAny* event)
+{
+  if (place_timer_.connected())
+    place_timer_.disconnect();
+  save_place();
+  return Gtk::Window::on_delete_event(event);
 }
 
 void MainWindow::persist()

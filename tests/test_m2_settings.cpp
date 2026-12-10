@@ -77,6 +77,8 @@ int main()
     CHECK(settings.options.back == 4);
     CHECK(settings.have_vegas);
     CHECK(settings.vegas_score == -99);
+    CHECK(!settings.have_size);
+    CHECK(!settings.have_position);
   }
 
   const std::string idle = temp_path("idle");
@@ -124,6 +126,8 @@ int main()
     CHECK(!settings.options.keep_score);
     CHECK(settings.options.back == 0);
     CHECK(!settings.have_vegas);
+    CHECK(!settings.have_size);
+    CHECK(!settings.have_position);
   }
 
   const std::string missing = temp_path("missing");
@@ -134,6 +138,44 @@ int main()
     CHECK(settings.options.scoring == Scoring::Standard);
     CHECK(settings.options.timed);
     CHECK(!settings.have_vegas);
+    CHECK(!settings.have_size);
+    CHECK(!settings.have_position);
+  }
+
+  const std::string geometry = temp_path("geometry");
+  {
+    alaska::Settings settings;
+    settings.have_size = true;
+    settings.width = 800;
+    settings.height = 600;
+    settings.have_position = true;
+    settings.x = 12;
+    settings.y = -40;
+    settings.save(geometry);
+  }
+  {
+    alaska::Settings settings;
+    settings.load(geometry);
+    CHECK(settings.have_size);
+    CHECK(settings.width == 800);
+    CHECK(settings.height == 600);
+    CHECK(settings.have_position);
+    CHECK(settings.x == 12);
+    CHECK(settings.y == -40);
+  }
+
+  const std::string broken_place = temp_path("place");
+  write_file(broken_place,
+             "[alaska]\n"
+             "width=nope\n"
+             "height=600\n"
+             "x=10\n"
+             "y=banana\n");
+  {
+    alaska::Settings settings;
+    settings.load(broken_place);
+    CHECK(!settings.have_size);
+    CHECK(!settings.have_position);
   }
 
   return suite_test::done("m2-settings");

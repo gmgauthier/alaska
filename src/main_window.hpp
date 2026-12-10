@@ -18,8 +18,11 @@ class MainWindow : public Gtk::Window {
   void build_menu();
   void on_deal();
   void on_undo();
+  void on_deck();
   void on_options();
   void on_table_changed();
+  void remember_place();
+  void save_place();
   void refresh_undo();
   void refresh_status();
   void persist();
@@ -27,6 +30,8 @@ class MainWindow : public Gtk::Window {
   void on_quit();
   void on_rules();
   void on_about();
+  bool on_configure_event(GdkEventConfigure* event) override;
+  bool on_delete_event(GdkEventAny* event) override;
 
   Gtk::MenuItem* add_item(Gtk::Menu& menu, const Glib::ustring& label,
                           const sigc::slot<void()>& slot, guint key = 0,
@@ -43,6 +48,7 @@ class MainWindow : public Gtk::Window {
   Glib::RefPtr<Gtk::AccelGroup> accel_;
   Settings settings_;
   sigc::connection timer_;
+  sigc::connection place_timer_;
 };
 
 }  // namespace alaska

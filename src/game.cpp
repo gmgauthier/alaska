@@ -228,7 +228,7 @@ bool Game::draw(bool force_one)
   return true;
 }
 
-bool Game::move(Place from, int index, Place to)
+bool Game::can_move(Place from, int index, Place to) const
 {
   if (won_ || same_place(from, to))
     return false;
@@ -243,8 +243,8 @@ bool Game::move(Place from, int index, Place to)
   if (to.where == Where::Column && (to.index < 0 || to.index > 6))
     return false;
 
-  std::vector<Card>& src = pile(from);
-  std::vector<Card>& dst = pile(to);
+  const std::vector<Card>& src = pile(from);
+  const std::vector<Card>& dst = pile(to);
   if (index < 0 || index >= static_cast<int>(src.size()))
     return false;
 
@@ -274,18 +274,24 @@ bool Game::move(Place from, int index, Place to)
       if (top.suit != lead.suit || rank_value(lead.rank) != rank_value(top.rank) + 1)
         return false;
     }
+  } else if (dst.empty()) {
+    if (lead.rank != Rank::King)
+      return false;
   } else {
-    if (dst.empty()) {
-      if (lead.rank != Rank::King)
-        return false;
-    } else {
-      const Card& top = dst.back();
-      if (is_red(top.suit) == is_red(lead.suit) ||
-          rank_value(lead.rank) != rank_value(top.rank) - 1)
-        return false;
-    }
+    const Card& top = dst.back();
+    if (is_red(top.suit) == is_red(lead.suit) || rank_value(lead.rank) != rank_value(top.rank) - 1)
+      return false;
   }
+  return true;
+}
 
+bool Game::move(Place from, int index, Place to)
+{
+  if (!can_move(from, index, to))
+    return false;
+
+  std::vector<Card>& src = pile(from);
+  std::vector<Card>& dst = pile(to);
   const Snapshot before = capture();
   std::vector<Card> moving(src.begin() + index, src.end());
   src.erase(src.begin() + index, src.end());

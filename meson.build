@@ -1,7 +1,7 @@
 project(
   'alaska',
   'cpp',
-  version: '0.2.0',
+  version: '0.3.0',
   license: 'Unlicense',
   meson_version: '>=0.56',
   default_options: [
@@ -38,6 +38,8 @@ executable(
   'src/about_dialog.cpp',
   'src/rules_dialog.cpp',
   'src/options_dialog.cpp',
+  'src/deck_dialog.cpp',
+  'src/backs.cpp',
   'src/settings.cpp',
   include_directories: inc,
   dependencies: [gtkmm],
@@ -78,6 +80,16 @@ m2_settings = executable(
   dependencies: [dependency('glibmm-2.4')],
 )
 test('m2-settings', m2_settings)
+
+m3_finish = executable(
+  'alaska-m3-finish',
+  'tests/test_m3_finish.cpp',
+  'src/game.cpp',
+  'src/settings.cpp',
+  include_directories: inc,
+  dependencies: [dependency('glibmm-2.4')],
+)
+test('m3-finish', m3_finish)
 
 m3_options = executable(
   'alaska-m3-options',

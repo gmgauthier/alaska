@@ -10,7 +10,7 @@ Intended repos: https://gitea.scriptorium/gmgauthier/alaska (origin), https://gi
 
 ## Status (2026-12-10)
 
-**0.2.0** publishes M2: Options, `alaska.ini`, Standard / Vegas / None, the clock, the status numbers, and Keep score. Foundations are hearts, diamonds, clubs, spades from left to right. Playing the last card of a waste fan uncovers the card underneath. Deck and the rest of the table finish are M3. `v0.1.0` remains the playable window. `v1.0.0` stays the finished game, after M3. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
+**0.3.0** publishes M3: Deck, the twelve backs, the four timed motions, outline dragging, the bounce, the keyboard, and the remembered window. Closing the window no longer warns about a missing accessibility bus. `v0.2.0` remains M2. `v0.1.0` remains the playable window. `v1.0.0` is the finished game, the M4 tag. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
 
 The rules below are the Windows 3.1 game. The award table, the pass penalties, the Vegas ante, and the Options behaviour come from that game’s help. The face-up award, the 2-point clock, and the `700000 / seconds` bonus are the same game’s scoring as described with that help. A later program’s extra undo penalty stays out.
 
@@ -196,7 +196,22 @@ Confirming a change of Draw, Timed game, or Scoring deals a new game. Confirming
 
 **Deck.** Twelve backs in a grid. The chosen back is marked. OK applies it to every face-down card, including a card already on the table. Cancel leaves the previous back.
 
-**Back 0.** `brand/backs/lcos.png`. The LCOS mark, white, centered on brilliant blue `#0037E6`. That blue starts from the neon in `LCOS-wallpaper1.jpg` and is darkened and pulled toward pure blue. The card is 500×700, a poker proportion, with an ice outer line and a deep inner line. The other eleven backs are still open.
+**Back 0.** `brand/backs/lcos.png`. The LCOS mark, white, centered on brilliant blue `#0037E6`. That blue starts from the neon in `LCOS-wallpaper1.jpg` and is darkened and pulled toward pure blue. The card is 500×700, a poker proportion, with an ice outer line and a deep inner line.
+
+| Back | Drawing | Motion |
+|---|---|---|
+| 0 | LCOS seal on `#0037E6` | Still |
+| 1 | Ice lattice | Still |
+| 2 | Salmon | Still |
+| 3 | Birch | Still |
+| 4 | Compass | Still |
+| 5 | Peaks | Still |
+| 6 | Lantern | Still |
+| 7 | Spruce | Still |
+| 8 | Ranger, a figure with a lamp and an arm | Parts move, continuous |
+| 9 | Aurora over a night ridge | The ribbon moves, continuous |
+| 10 | Denali | A puff of snow and a raven, two seconds, every 30 seconds |
+| 11 | A hand of cards | The center card turns over, one and a half seconds, every 15 seconds |
 
 Four backs animate, and only while Timed game is on, and only on a face-down card that is sitting still:
 
@@ -227,7 +242,7 @@ x=
 y=
 ```
 
-`scoring` is `standard`, `vegas`, or `none`. `back` is 0 through 11. `vegas_score` is the remembered total while Keep score is on, and empty otherwise. A missing file is the defaults. A broken value falls back to the default for that key.
+`scoring` is `standard`, `vegas`, or `none`. `back` is 0 through 11. `vegas_score` is the remembered total while Keep score is on, and empty otherwise. `width` and `height` are the window size, and `x` and `y` are its position. Empty means the default 760×540 and the window manager's placement. A missing file is the defaults. A broken value falls back to the default for that key. Size counts only when both width and height are usable. Position counts only when both x and y are usable.
 
 ## 8. Architecture
 
@@ -257,11 +272,11 @@ In tree. The Options dialog, `~/.config/alaska/alaska.ini`, Standard, Vegas, and
 
 ### M3 — Table finish
 
-The Deck dialog and the remaining eleven backs. Back 0 is already `brand/backs/lcos.png`. The four timed animations. Outline dragging. The bounce. The keyboard in section 4. The Ctrl+Alt+Shift draw. The window remembers size and position.
+In tree. The Deck dialog and backs 1–11. Back 0 stays `brand/backs/lcos.png`. Ranger and the aurora move while Timed game is on. Denali and the hand of cards each play one short gag on their timer, and only while Timed game is on. Outline dragging draws the carry and marks a legal pile. A win bounces the cards down the felt, and the clock stays stopped. Tab, the arrows, and Enter or Space play the hand in section 4. The Ctrl+Alt+Shift draw was already in the playable window. The window writes `width`, `height`, `x`, and `y`.
 
 ### M4 — Package
 
-`debian/`, `scripts/release.sh`, and `INSTALL.md` ship with 0.1.0 so the playable window has a `.deb`, a source tarball, and an AppImage. 0.2.0 is the M2 release. The finished tag is still `v1.0.0`, cut when M3 is in. README already carries **Vended by Grok Build**.
+`debian/`, `scripts/release.sh`, and `INSTALL.md` ship with 0.1.0 so the playable window has a `.deb`, a source tarball, and an AppImage. 0.2.0 is the M2 release. 0.3.0 is the M3 release. The finished tag is `v1.0.0`. README already carries **Vended by Grok Build**.
 
 ## 10. Parked
 
@@ -320,8 +335,9 @@ Do not pass `--fix` in CI. Do not merge a red PR.
 | `tests/test_m0_layout.cpp` | M0 | Seven columns, four foundations, stock left of the waste, card size, the 760-wide numbers |
 | `tests/test_m1_play.cpp` | M1 | Deal shape, a legal run, a king on an empty column, a refused non-king, draw three, recycle order, undo of a move, undo of a draw, double-click, a win that stops play, uncovering the card under a finished waste fan, undo of that uncover, a later draw covering it, and a recycle that returns the buried cards |
 | `tests/test_m2_score.cpp` | M2 | Each award, the standard floor at 0, the Draw Three penalty on the recycle into pass 4, the Draw One penalty on every recycle, the Vegas pass stops, a refused Vegas click, the ante, Keep score, a saved Vegas total, options applied without an immediate deal, the clock, the timed bonus |
-| `tests/test_m2_settings.cpp` | M2 | `alaska.ini` round trip, including None, broken values falling back per key, a partial file, and a missing file |
+| `tests/test_m2_settings.cpp` | M2 | `alaska.ini` round trip, including None, broken values falling back per key, a partial file, a missing file, and the window size and position |
 | `tests/test_m3_options.cpp` | M3 | Ctrl+Alt+Shift draws one, a back change does not redeal, backs clamp to 0–11, outline / status / keep do not redeal |
+| `tests/test_m3_finish.cpp` | M3 | Which backs move, the gag timing, the bounce leaving the foundations and resting, and `can_move` leaving the hand untouched |
 | `tests/test_m4_tree.cpp` | M4 | `VERSION` matches this tree, and the files already in it (including back 0). `debian/changelog` is checked only once that file exists |
 
 M0 still wants a look at the window. The M4 program passes before the packaging files exist.
@@ -342,6 +358,6 @@ Then `./scripts/release.sh` produces `.deb`, tarball, and AppImage.
 | **MINOR** (`x.Y.0`) | New backward-compatible feature. |
 | **MAJOR** (`X.0.0`) | Breaking change: dropped ini keys, or removed play the release already taught. |
 
-`v0.1.0` is the playable window (M0 and M1). `v0.2.0` is M2. `v1.0.0` is the finished game, after M3. While a version is `0.y.z`, a shipped patch or feature still bumps PATCH or MINOR this way. The Debian revision (`-1`, `-2`) is only for rebuilding the same upstream version with no source change.
+`v0.1.0` is the playable window (M0 and M1). `v0.2.0` is M2. `v0.3.0` is M3. `v1.0.0` is the finished game. While a version is `0.y.z`, a shipped patch or feature still bumps PATCH or MINOR this way. The Debian revision (`-1`, `-2`) is only for rebuilding the same upstream version with no source change.
 
 Do not push, open a pull request, tag, or install a deb unless asked.
