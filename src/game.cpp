@@ -267,7 +267,7 @@ bool Game::move(Place from, int index, Place to)
   const Card& lead = src[static_cast<std::size_t>(index)];
   if (to.where == Where::Foundation) {
     if (dst.empty()) {
-      if (lead.rank != Rank::Ace)
+      if (lead.rank != Rank::Ace || lead.suit != static_cast<Suit>(to.index))
         return false;
     } else {
       const Card& top = dst.back();
@@ -334,7 +334,7 @@ bool Game::double_click(Place from, int index)
     if (same_place(from, to))
       continue;
     const std::vector<Card>& dst = foundations_[i];
-    const bool legal = dst.empty() ? lead.rank == Rank::Ace
+    const bool legal = dst.empty() ? lead.rank == Rank::Ace && lead.suit == static_cast<Suit>(i)
                                    : dst.back().suit == lead.suit &&
                                          rank_value(lead.rank) == rank_value(dst.back().rank) + 1;
     if (legal)

@@ -16,6 +16,8 @@ class MainWindow : public Gtk::Window {
   void load_css();
   void build_menu();
   void on_deal();
+  void on_undo();
+  void refresh_undo();
   void on_quit();
   void on_rules();
   void on_about();
@@ -30,6 +32,7 @@ class MainWindow : public Gtk::Window {
   Gtk::Box status_{Gtk::ORIENTATION_HORIZONTAL, 0};
   Gtk::Label score_;
   Gtk::Label time_;
+  Gtk::MenuItem* undo_ = nullptr;
   Glib::RefPtr<Gtk::AccelGroup> accel_;
 };
 

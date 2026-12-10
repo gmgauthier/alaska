@@ -251,6 +251,19 @@ int main()
 
   {
     Piles piles;
+    piles.columns[0].push_back(alaska::card(Suit::Spades, Rank::Ace, true));
+    alaska::Game game;
+    alaska_test::load(game, piles, 0, 0, 0);
+    CHECK(!game.move(Place{Where::Column, 0}, 0, Place{Where::Foundation, 0}));
+    CHECK(game.foundation(0).empty());
+    CHECK(game.double_click(Place{Where::Column, 0}, 0));
+    CHECK(game.foundation(0).empty());
+    CHECK(game.foundation(3).size() == 1);
+    CHECK(game.foundation(3).back() == alaska::card(Suit::Spades, Rank::Ace));
+  }
+
+  {
+    Piles piles;
     fill_suit(piles.foundations[0], Suit::Hearts, Rank::King);
     fill_suit(piles.foundations[1], Suit::Diamonds, Rank::King);
     fill_suit(piles.foundations[2], Suit::Clubs, Rank::King);

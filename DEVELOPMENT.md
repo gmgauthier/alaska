@@ -10,7 +10,7 @@ Intended repos: https://gitea.scriptorium/gmgauthier/alaska (origin), https://gi
 
 ## Status (2026-12-10)
 
-**M0 in tree** on `feature/m0-window`. The window is the empty felt, the menus, Rules, and About. Deal redraws the frames. Undo, Deck, and Options are present and insensitive. No cards on the felt yet. `Game` deals, draws, scores, and undoes. `meson test` covers that model for every phase, M0 through M4. 1.0 is still M0 through M4. Tag `v1.0.0` at M4. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
+**M1 in tree** on `feature/m0-window`. The felt deals and plays: draw three, drag, double-click, and one undo. Foundations are hearts, diamonds, clubs, spades from left to right. Deck and Options stay insensitive. The status bar is still blank. `meson test` covers layout, play, scoring, options, and the tree. 1.0 is still M0 through M4. Tag `v1.0.0` at M4. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
 
 The rules below are the Windows 3.1 game. The award table, the pass penalties, the Vegas ante, and the Options behaviour come from that game’s help. The face-up award, the 2-point clock, and the `700000 / seconds` bonus are the same game’s scoring as described with that help. A later program’s extra undo penalty stays out.
 
@@ -106,7 +106,7 @@ One standard deck. Four suits. Ranks ace through king. Hearts and diamonds are r
 
 **Tableau.** Build down by rank, alternating colour. A face-up run may be picked up from any card in that run, and the cards above it move with it. An empty column takes a king, or a run that starts with a king.
 
-**Foundation.** Build up by suit from ace to king, one card at a time. A run never moves onto a foundation as a group.
+**Foundation.** Build up by suit from ace to king, one card at a time. The slots run hearts, diamonds, clubs, spades from left to right. An empty slot takes the ace of that suit. A run never moves onto a foundation as a group.
 
 **Waste.** The top waste card is the only waste card that can move.
 
@@ -249,7 +249,7 @@ Scaffold. Meson, `scripts/lint.sh`, the desktop file, the felt, seven columns, s
 
 ### M1 — Playable
 
-`Game` deals, draws, recycles, and moves, including double-click and the one undo slot. Draw Three is the hardcoded deal until Options exists. The waste fans three. A legal drag plays. An illegal drop puts the cards back. A win is detected and the table stops accepting moves. Headless tests cover the deal, a legal run, a king onto an empty column, a refused non-king, draw three, a recycle, undo of a move, and undo of a draw.
+In tree. `Game` deals, draws, recycles, and moves, including double-click and the one undo slot. Draw Three is the hardcoded deal until Options exists. The waste fans three. A legal drag plays. An illegal drop puts the cards back. A win is detected and the table stops accepting moves. Headless tests cover the deal, a legal run, a king onto an empty column, a refused non-king, draw three, a recycle, undo of a move, and undo of a draw.
 
 ### M2 — Scoring and options
 

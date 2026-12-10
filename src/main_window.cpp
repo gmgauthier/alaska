@@ -80,7 +80,9 @@ void MainWindow::build_menu()
 
   auto* game = Gtk::manage(new Gtk::Menu());
   add_item(*game, "_Deal", sigc::mem_fun(*this, &MainWindow::on_deal));
-  add_item(*game, "_Undo", [] {})->set_sensitive(false);
+  undo_ = add_item(*game, "_Undo", sigc::mem_fun(*this, &MainWindow::on_undo));
+  undo_->set_sensitive(table_.can_undo());
+  table_.signal_changed().connect(sigc::mem_fun(*this, &MainWindow::refresh_undo));
   game->append(*Gtk::manage(new Gtk::SeparatorMenuItem()));
   add_item(*game, "_Deck…", [] {})->set_sensitive(false);
   add_item(*game, "_Options…", [] {})->set_sensitive(false);
@@ -98,6 +100,17 @@ void MainWindow::build_menu()
 void MainWindow::on_deal()
 {
   table_.deal();
+}
+
+void MainWindow::on_undo()
+{
+  table_.undo();
+}
+
+void MainWindow::refresh_undo()
+{
+  if (undo_ != nullptr)
+    undo_->set_sensitive(table_.can_undo());
 }
 
 void MainWindow::on_quit()

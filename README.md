@@ -10,7 +10,7 @@ LCOS itself: [https://github.com/BryanLunduke/LCOS](https://github.com/BryanLund
 
 ## Status
 
-**M0.** Empty felt, menus, Rules, and About. No release yet. The plan finishes at `v1.0.0`. See [DEVELOPMENT.md](DEVELOPMENT.md).
+**M1.** The felt deals and plays. Deck, Options, and the status numbers are still ahead. No release yet. The plan finishes at `v1.0.0`. See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 | Doc | What |
 |---|---|
