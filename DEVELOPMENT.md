@@ -10,7 +10,7 @@ Intended repos: https://gitea.scriptorium/gmgauthier/alaska (origin), https://gi
 
 ## Status (2026-12-10)
 
-**M0 in tree** on `feature/m0-window`. The window is the empty felt, the menus, Rules, and About. Deal redraws the frames. Undo, Deck, and Options are present and insensitive. No cards yet. 1.0 is still M0 through M4. Tag `v1.0.0` at M4. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
+**M0 in tree** on `feature/m0-window`. The window is the empty felt, the menus, Rules, and About. Deal redraws the frames. Undo, Deck, and Options are present and insensitive. No cards on the felt yet. `Game` deals, draws, scores, and undoes. `meson test` covers that model for every phase, M0 through M4. 1.0 is still M0 through M4. Tag `v1.0.0` at M4. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
 
 The rules below are the Windows 3.1 game. The award table, the pass penalties, the Vegas ante, and the Options behaviour come from that game’s help. The face-up award, the 2-point clock, and the `700000 / seconds` bonus are the same game’s scoring as described with that help. A later program’s extra undo penalty stays out.
 
@@ -313,7 +313,17 @@ A pull request must pass **lint** before merge. CI runs `./scripts/lint.sh` (no 
 
 Do not pass `--fix` in CI. Do not merge a red PR.
 
-**Tests** are required when they exist (`meson test -C build`). M0’s gate is lint plus a clean compile plus a manual look at the empty table. From M1 on, the headless suite is part of the gate.
+**Tests** are part of the gate (`meson test -C build`). Each phase has a headless program, and it does not open a window:
+
+| Program | Phase | What it locks |
+|---|---|---|
+| `tests/test_m0_layout.cpp` | M0 | Seven columns, four foundations, stock left of the waste, card size, the 760-wide numbers |
+| `tests/test_m1_play.cpp` | M1 | Deal shape, a legal run, a king on an empty column, a refused non-king, draw three, recycle order, undo of a move, undo of a draw, double-click, a win that stops play |
+| `tests/test_m2_score.cpp` | M2 | Each award, the standard floor at 0, the Draw Three penalty on the recycle into pass 4, the Draw One penalty on every recycle, the Vegas pass stops, a refused Vegas click, the ante, Keep score, the clock, the timed bonus |
+| `tests/test_m3_options.cpp` | M3 | Ctrl+Alt+Shift draws one, a back change does not redeal, backs clamp to 0–11, outline / status / keep do not redeal |
+| `tests/test_m4_tree.cpp` | M4 | `VERSION` matches this tree, and the files already in it (including back 0). `debian/changelog` is checked only once that file exists |
+
+M0 still wants a look at the window. The M4 program passes before the packaging files exist.
 
 ### Semantic versioning
 

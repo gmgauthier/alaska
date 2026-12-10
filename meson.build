@@ -33,6 +33,8 @@ executable(
   'src/paths.cpp',
   'src/main_window.cpp',
   'src/table.cpp',
+  'src/layout.cpp',
+  'src/game.cpp',
   'src/about_dialog.cpp',
   'src/rules_dialog.cpp',
   include_directories: inc,
@@ -40,6 +42,45 @@ executable(
   install: true,
   install_dir: get_option('bindir'),
 )
+
+m0_layout = executable(
+  'alaska-m0-layout',
+  'tests/test_m0_layout.cpp',
+  'src/layout.cpp',
+  include_directories: inc,
+)
+test('m0-layout', m0_layout)
+
+m1_play = executable(
+  'alaska-m1-play',
+  'tests/test_m1_play.cpp',
+  'src/game.cpp',
+  include_directories: inc,
+)
+test('m1-play', m1_play)
+
+m2_score = executable(
+  'alaska-m2-score',
+  'tests/test_m2_score.cpp',
+  'src/game.cpp',
+  include_directories: inc,
+)
+test('m2-score', m2_score)
+
+m3_options = executable(
+  'alaska-m3-options',
+  'tests/test_m3_options.cpp',
+  'src/game.cpp',
+  include_directories: inc,
+)
+test('m3-options', m3_options)
+
+m4_tree = executable(
+  'alaska-m4-tree',
+  'tests/test_m4_tree.cpp',
+  include_directories: inc,
+)
+test('m4-tree', m4_tree)
 
 install_data(
   'data/alaska.desktop',

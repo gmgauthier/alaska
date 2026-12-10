@@ -22,6 +22,7 @@ LCOS itself: [https://github.com/BryanLunduke/LCOS](https://github.com/BryanLund
 sudo apt install build-essential meson ninja-build pkg-config g++ libgtkmm-3.0-dev clang-format cppcheck
 meson setup build
 meson compile -C build
+meson test -C build
 ./build/alaska
 ```
 
