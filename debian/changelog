@@ -1,0 +1,5 @@
+alaska (0.1.0-1) unstable; urgency=medium
+
+  * Playable Klondike window: deal, draw three, drag, double-click, and one undo.
+
+ -- Greg Gauthier <gmgauthier@protonmail.com>  Thu, 10 Dec 2026 21:00:50 +0000

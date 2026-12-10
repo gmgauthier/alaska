@@ -3,6 +3,7 @@ Type=Application
 Name=Alaska
 Comment=Klondike, the Windows 3.1 Solitaire window, for The Lunduke Computer Operating System
 Exec=alaska
+Icon=alaska
 Terminal=false
 Hidden=false
 Categories=GTK;Game;

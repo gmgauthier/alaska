@@ -96,3 +96,9 @@ install_data(
   'brand/backs/lcos.png',
   install_dir: get_option('datadir') / 'alaska' / 'backs',
 )
+
+install_data(
+  'brand/icon.svg',
+  rename: 'alaska.svg',
+  install_dir: get_option('datadir') / 'icons' / 'hicolor' / 'scalable' / 'apps',
+)

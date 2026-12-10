@@ -10,7 +10,7 @@ Intended repos: https://gitea.scriptorium/gmgauthier/alaska (origin), https://gi
 
 ## Status (2026-12-10)
 
-**M1 in tree** on `feature/m0-window`. The felt deals and plays: draw three, drag, double-click, and one undo. Foundations are hearts, diamonds, clubs, spades from left to right. Deck and Options stay insensitive. The status bar is still blank. `meson test` covers layout, play, scoring, options, and the tree. 1.0 is still M0 through M4. Tag `v1.0.0` at M4. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
+**0.1.0** is the playable window (M0 and M1). Draw Three, drag, double-click, and one undo. Foundations are hearts, diamonds, clubs, spades from left to right. Deck, Options, and the status numbers are still ahead. `v1.0.0` stays the finished game, after M2 and M3. Next round is M2: Options, `alaska.ini`, Standard / Vegas / None, the clock, and Keep score. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
 
 The rules below are the Windows 3.1 game. The award table, the pass penalties, the Vegas ante, and the Options behaviour come from that game’s help. The face-up award, the 2-point clock, and the `700000 / seconds` bonus are the same game’s scoring as described with that help. A later program’s extra undo penalty stays out.
 
@@ -261,7 +261,7 @@ The Deck dialog and the remaining eleven backs. Back 0 is already `brand/backs/l
 
 ### M4 — Package
 
-`debian/`, `scripts/release.sh`, `INSTALL.md`. Tag `v1.0.0`. The release is a `.deb`, a source tarball, and an AppImage. README status becomes the release, with **Vended by Grok Build** already in place.
+`debian/`, `scripts/release.sh`, and `INSTALL.md` ship with 0.1.0 so the playable window has a `.deb`, a source tarball, and an AppImage. The finished tag is still `v1.0.0`, cut when M2 and M3 are in. README already carries **Vended by Grok Build**.
 
 ## 10. Parked
 
@@ -341,6 +341,6 @@ Then `./scripts/release.sh` produces `.deb`, tarball, and AppImage.
 | **MINOR** (`x.Y.0`) | New backward-compatible feature. |
 | **MAJOR** (`X.0.0`) | Breaking change: dropped ini keys, or removed play the release already taught. |
 
-The first tag is `v1.0.0`, at M4. Do not tag M0 through M3. While a version is `0.y.z`, a shipped patch or feature still bumps PATCH or MINOR this way. The Debian revision (`-1`, `-2`) is only for rebuilding the same upstream version with no source change.
+`v0.1.0` is the playable window (M0 and M1). `v1.0.0` is the finished game, after M2 and M3. While a version is `0.y.z`, a shipped patch or feature still bumps PATCH or MINOR this way. The Debian revision (`-1`, `-2`) is only for rebuilding the same upstream version with no source change.
 
 Do not push, open a pull request, tag, or install a deb unless asked.
