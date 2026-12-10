@@ -25,7 +25,7 @@ std::string read_all(const std::string& path)
 
 int main()
 {
-  CHECK(std::string(VERSION) == "0.3.0");
+  CHECK(std::string(VERSION) == "1.0.0");
   CHECK(std::string(APP_ID) == "org.gmgauthier.Alaska");
 
   const std::string root = SOURCE_ROOT;

@@ -10,7 +10,7 @@ Intended repos: https://gitea.scriptorium/gmgauthier/alaska (origin), https://gi
 
 ## Status (2026-12-10)
 
-**0.3.0** publishes M3: Deck, the twelve backs, the four timed motions, outline dragging, the bounce, the keyboard, and the remembered window. Closing the window no longer warns about a missing accessibility bus. `v0.2.0` remains M2. `v0.1.0` remains the playable window. `v1.0.0` is the finished game, the M4 tag. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
+**1.0.0** is the finished game. It carries the playable window, scoring, and the 0.3.0 table: Deck, the twelve backs, the four timed motions, outline dragging, the bounce, the keyboard, and the remembered window. M4 is this package. Sideboard learns Alaska from the GitHub topic `lcos-guest`, `sideboard.ini`, and the release `.deb`. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
 
 The rules below are the Windows 3.1 game. The award table, the pass penalties, the Vegas ante, and the Options behaviour come from that game’s help. The face-up award, the 2-point clock, and the `700000 / seconds` bonus are the same game’s scoring as described with that help. A later program’s extra undo penalty stays out.
 
@@ -39,7 +39,7 @@ The ISO already includes AisleRiot, and AisleRiot deals Klondike. Alaska is the 
 
 Kablamo! is Minesweeper. Alaska does not absorb it, and it does not grow a second solitaire (Spider, FreeCell, or a golf).
 
-Sideboard learns this app when a `.deb` exists. `sideboard.ini` in this repo is the display name `Alaska`. A catalog change is a Sideboard change, made after M4, and only when asked.
+Sideboard learns this app from the GitHub topic `lcos-guest`, `sideboard.ini` (`display=Alaska`), and a release `.deb`. That mark is applied with the 1.0.0 release. It does not take a Sideboard code change.
 
 ## 3. House rules
 
@@ -276,7 +276,7 @@ In tree. The Deck dialog and backs 1–11. Back 0 stays `brand/backs/lcos.png`. 
 
 ### M4 — Package
 
-`debian/`, `scripts/release.sh`, and `INSTALL.md` ship with 0.1.0 so the playable window has a `.deb`, a source tarball, and an AppImage. 0.2.0 is the M2 release. 0.3.0 is the M3 release. The finished tag is `v1.0.0`. README already carries **Vended by Grok Build**.
+`debian/`, `scripts/release.sh`, and `INSTALL.md` have shipped since 0.1.0. 0.2.0 is M2. 0.3.0 is M3. `v1.0.0` is the finished release. README already carries **Vended by Grok Build**.
 
 ## 10. Parked
 

@@ -10,7 +10,7 @@ LCOS itself: [https://github.com/BryanLunduke/LCOS](https://github.com/BryanLund
 
 ## Status
 
-**0.3.0** finishes the table: Deck, the twelve backs, outline dragging, the bounce, the keyboard, and the remembered window. The finished release is `v1.0.0`. See [DEVELOPMENT.md](DEVELOPMENT.md) and [INSTALL.md](INSTALL.md).
+**1.0.0** is the finished Klondike window. See [DEVELOPMENT.md](DEVELOPMENT.md) and [INSTALL.md](INSTALL.md).
 
 | Doc | What |
 |---|---|
