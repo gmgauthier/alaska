@@ -1,7 +1,7 @@
 project(
   'alaska',
   'cpp',
-  version: '0.1.0',
+  version: '0.2.0',
   license: 'Unlicense',
   meson_version: '>=0.56',
   default_options: [
@@ -37,6 +37,8 @@ executable(
   'src/game.cpp',
   'src/about_dialog.cpp',
   'src/rules_dialog.cpp',
+  'src/options_dialog.cpp',
+  'src/settings.cpp',
   include_directories: inc,
   dependencies: [gtkmm],
   install: true,
@@ -66,6 +68,16 @@ m2_score = executable(
   include_directories: inc,
 )
 test('m2-score', m2_score)
+
+m2_settings = executable(
+  'alaska-m2-settings',
+  'tests/test_m2_settings.cpp',
+  'src/settings.cpp',
+  'src/game.cpp',
+  include_directories: inc,
+  dependencies: [dependency('glibmm-2.4')],
+)
+test('m2-settings', m2_settings)
 
 m3_options = executable(
   'alaska-m3-options',

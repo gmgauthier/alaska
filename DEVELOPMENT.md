@@ -10,7 +10,7 @@ Intended repos: https://gitea.scriptorium/gmgauthier/alaska (origin), https://gi
 
 ## Status (2026-12-10)
 
-**0.1.0** is the playable window (M0 and M1). Draw Three, drag, double-click, and one undo. Foundations are hearts, diamonds, clubs, spades from left to right. Deck, Options, and the status numbers are still ahead. `v1.0.0` stays the finished game, after M2 and M3. Next round is M2: Options, `alaska.ini`, Standard / Vegas / None, the clock, and Keep score. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
+**0.2.0** publishes M2: Options, `alaska.ini`, Standard / Vegas / None, the clock, the status numbers, and Keep score. Foundations are hearts, diamonds, clubs, spades from left to right. Playing the last card of a waste fan uncovers the card underneath. Deck and the rest of the table finish are M3. `v0.1.0` remains the playable window. `v1.0.0` stays the finished game, after M3. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
 
 The rules below are the Windows 3.1 game. The award table, the pass penalties, the Vegas ante, and the Options behaviour come from that game’s help. The face-up award, the 2-point clock, and the `700000 / seconds` bonus are the same game’s scoring as described with that help. A later program’s extra undo penalty stays out.
 
@@ -110,7 +110,7 @@ One standard deck. Four suits. Ranks ace through king. Hearts and diamonds are r
 
 **Waste.** The top waste card is the only waste card that can move.
 
-**Draw.** A click on the stock turns cards onto the waste. Draw One turns one card face up. Draw Three turns three, or fewer when the stock has fewer than three. Draw Three shows that group fanned, and only the top card can move. Playing it uncovers the next card of the group. The previous group is covered. Those cards remain in the waste for a later recycle. When the visible group is played away, the waste looks empty until the next draw.
+**Draw.** A click on the stock turns cards onto the waste. Draw One turns one card face up. Draw Three turns three, or fewer when the stock has fewer than three. Draw Three shows that group fanned, and only the top card can move. Playing it uncovers the next card of the group. The previous group stays covered. Those cards remain in the waste for a later recycle. When the last card of the visible group is played and cards remain underneath, that next card shows by itself. The waste looks empty only when no cards are left in it.
 
 **Recycle.** A click on the empty stock turns the waste back into the stock. Order is preserved, so the next pass deals the same sequence. Section 6 says when that click scores, and when Vegas ignores it. An empty stock and an empty waste does nothing.
 
@@ -253,7 +253,7 @@ In tree. `Game` deals, draws, recycles, and moves, including double-click and th
 
 ### M2 — Scoring and options
 
-The Options dialog, the ini, Standard, Vegas, and None, the clock, the status bar, Keep score, and the pass rules in section 6. Tests cover each award, the standard floor at 0, the Draw Three penalty on the recycle into pass 4, the Draw One penalty on every recycle, the Vegas three-pass and one-pass stops, a refused Vegas click, the ante, and Keep score across two deals. Changing Draw, Timed game, or Scoring deals again.
+In tree. The Options dialog, `~/.config/alaska/alaska.ini`, Standard, Vegas, and None, the clock, the status bar, Keep score, and the pass rules in section 6. Tests cover each award, the standard floor at 0, the Draw Three penalty on the recycle into pass 4, the Draw One penalty on every recycle, the Vegas three-pass and one-pass stops, a refused Vegas click, the ante, Keep score across two deals, and a saved Vegas total. Changing Draw, Timed game, or Scoring deals again.
 
 ### M3 — Table finish
 
@@ -261,7 +261,7 @@ The Deck dialog and the remaining eleven backs. Back 0 is already `brand/backs/l
 
 ### M4 — Package
 
-`debian/`, `scripts/release.sh`, and `INSTALL.md` ship with 0.1.0 so the playable window has a `.deb`, a source tarball, and an AppImage. The finished tag is still `v1.0.0`, cut when M2 and M3 are in. README already carries **Vended by Grok Build**.
+`debian/`, `scripts/release.sh`, and `INSTALL.md` ship with 0.1.0 so the playable window has a `.deb`, a source tarball, and an AppImage. 0.2.0 is the M2 release. The finished tag is still `v1.0.0`, cut when M3 is in. README already carries **Vended by Grok Build**.
 
 ## 10. Parked
 
@@ -318,8 +318,9 @@ Do not pass `--fix` in CI. Do not merge a red PR.
 | Program | Phase | What it locks |
 |---|---|---|
 | `tests/test_m0_layout.cpp` | M0 | Seven columns, four foundations, stock left of the waste, card size, the 760-wide numbers |
-| `tests/test_m1_play.cpp` | M1 | Deal shape, a legal run, a king on an empty column, a refused non-king, draw three, recycle order, undo of a move, undo of a draw, double-click, a win that stops play |
-| `tests/test_m2_score.cpp` | M2 | Each award, the standard floor at 0, the Draw Three penalty on the recycle into pass 4, the Draw One penalty on every recycle, the Vegas pass stops, a refused Vegas click, the ante, Keep score, the clock, the timed bonus |
+| `tests/test_m1_play.cpp` | M1 | Deal shape, a legal run, a king on an empty column, a refused non-king, draw three, recycle order, undo of a move, undo of a draw, double-click, a win that stops play, uncovering the card under a finished waste fan, undo of that uncover, a later draw covering it, and a recycle that returns the buried cards |
+| `tests/test_m2_score.cpp` | M2 | Each award, the standard floor at 0, the Draw Three penalty on the recycle into pass 4, the Draw One penalty on every recycle, the Vegas pass stops, a refused Vegas click, the ante, Keep score, a saved Vegas total, options applied without an immediate deal, the clock, the timed bonus |
+| `tests/test_m2_settings.cpp` | M2 | `alaska.ini` round trip, including None, broken values falling back per key, a partial file, and a missing file |
 | `tests/test_m3_options.cpp` | M3 | Ctrl+Alt+Shift draws one, a back change does not redeal, backs clamp to 0–11, outline / status / keep do not redeal |
 | `tests/test_m4_tree.cpp` | M4 | `VERSION` matches this tree, and the files already in it (including back 0). `debian/changelog` is checked only once that file exists |
 
@@ -341,6 +342,6 @@ Then `./scripts/release.sh` produces `.deb`, tarball, and AppImage.
 | **MINOR** (`x.Y.0`) | New backward-compatible feature. |
 | **MAJOR** (`X.0.0`) | Breaking change: dropped ini keys, or removed play the release already taught. |
 
-`v0.1.0` is the playable window (M0 and M1). `v1.0.0` is the finished game, after M2 and M3. While a version is `0.y.z`, a shipped patch or feature still bumps PATCH or MINOR this way. The Debian revision (`-1`, `-2`) is only for rebuilding the same upstream version with no source change.
+`v0.1.0` is the playable window (M0 and M1). `v0.2.0` is M2. `v1.0.0` is the finished game, after M3. While a version is `0.y.z`, a shipped patch or feature still bumps PATCH or MINOR this way. The Debian revision (`-1`, `-2`) is only for rebuilding the same upstream version with no source change.
 
 Do not push, open a pull request, tag, or install a deb unless asked.

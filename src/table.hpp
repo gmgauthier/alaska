@@ -12,11 +12,30 @@ namespace alaska {
 class Table : public Gtk::DrawingArea {
  public:
   Table();
+  void start(const Options& options, bool have_vegas, int vegas_score);
   void deal();
   void undo();
+  void tick();
+  void apply_options(const Options& next);
   bool can_undo() const
   {
     return game_.can_undo();
+  }
+  int score() const
+  {
+    return game_.score();
+  }
+  int seconds() const
+  {
+    return game_.seconds();
+  }
+  bool clock_running() const
+  {
+    return game_.clock_running();
+  }
+  const Options& options() const
+  {
+    return game_.options();
   }
   sigc::signal<void()>& signal_changed()
   {

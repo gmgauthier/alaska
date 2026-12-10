@@ -353,5 +353,36 @@ int main()
     CHECK(game.score() == -42);
   }
 
+  {
+    alaska::Options options;
+    options.scoring = Scoring::Vegas;
+    options.keep_score = true;
+    alaska::Game game;
+    game.restore_vegas(-47);
+    game.set_options(options, false);
+    game.deal(4);
+    CHECK(game.score() == -99);
+    CHECK(game.stock().size() == 24);
+  }
+
+  {
+    alaska::Game game;
+    game.deal(4);
+    const alaska::Card top = game.column(0).back();
+    const std::size_t stock = game.stock().size();
+    alaska::Options vegas;
+    vegas.scoring = Scoring::Vegas;
+    vegas.keep_score = true;
+    game.set_options(vegas, false);
+    CHECK(game.column(0).back() == top);
+    CHECK(game.stock().size() == stock);
+    CHECK(game.score() == 0);
+    CHECK(game.options().scoring == Scoring::Vegas);
+    CHECK(game.options().keep_score);
+    game.deal(4);
+    CHECK(game.score() == -52);
+    CHECK(game.stock().size() == 24);
+  }
+
   return suite_test::done("m2-score");
 }

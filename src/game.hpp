@@ -43,7 +43,8 @@ class Game {
   bool undo();
 
   void tick();
-  void set_options(const Options& next);
+  void set_options(const Options& next, bool deal_now = true);
+  void restore_vegas(int score);
   void set_back(int back);
 
   const std::vector<Card>& stock() const

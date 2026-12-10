@@ -82,8 +82,16 @@ Table::Table()
   set_size_request(7 * kCardW + 6 * kGap + 2 * kMargin, kMargin * 2 + kCardH * 2 + kGap + 24);
   add_events(Gdk::BUTTON_PRESS_MASK | Gdk::BUTTON_RELEASE_MASK | Gdk::POINTER_MOTION_MASK);
   load_back();
+}
+
+void Table::start(const Options& options, bool have_vegas, int vegas_score)
+{
+  if (have_vegas)
+    game_.restore_vegas(vegas_score);
+  game_.set_options(options, false);
   std::random_device rd;
   game_.deal(static_cast<std::uint32_t>(rd()));
+  notify();
 }
 
 void Table::load_back()
@@ -127,6 +135,21 @@ void Table::undo()
   end_drag();
   if (game_.undo())
     notify();
+}
+
+void Table::tick()
+{
+  const int before = game_.seconds();
+  game_.tick();
+  if (game_.seconds() != before)
+    notify();
+}
+
+void Table::apply_options(const Options& next)
+{
+  end_drag();
+  game_.set_options(next);
+  notify();
 }
 
 std::vector<Table::Drawn> Table::laid_out(int width, int height) const
