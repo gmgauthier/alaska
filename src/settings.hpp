@@ -13,6 +13,12 @@ struct Settings {
   Options options;
   bool have_vegas = false;
   int vegas_score = 0;
+  bool have_size = false;
+  int width = 0;
+  int height = 0;
+  bool have_position = false;
+  int x = 0;
+  int y = 0;
 
   void load(const std::string& path = {});
   void save(const std::string& path = {}) const;

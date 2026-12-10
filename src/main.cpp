@@ -35,6 +35,10 @@ int main(int argc, char* argv[])
 {
   if (g_getenv("GDK_BACKEND") == nullptr)
     g_setenv("GDK_BACKEND", "x11", FALSE);
+  /* GTK loads the AT-SPI bridge during init and connects to
+   * /run/user/<uid>/at-spi/bus_0. When that socket is missing, closing
+   * the window prints a dbind warning. Alaska does not use that bus. */
+  g_setenv("NO_AT_BRIDGE", "1", TRUE);
   g_set_prgname("alaska");
   prefer_light_theme();
 

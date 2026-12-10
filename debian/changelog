@@ -1,3 +1,11 @@
+alaska (0.3.0-1) unstable; urgency=medium
+
+  * Deck and the twelve backs, including four timed motions.
+  * Outline dragging, the win bounce, keyboard play, and a remembered window.
+  * Closing the window no longer warns about the accessibility bus.
+
+ -- Greg Gauthier <gmgauthier@protonmail.com>  Thu, 10 Dec 2026 23:46:57 +0000
+
 alaska (0.2.0-1) unstable; urgency=medium
 
   * Options, the score, and the clock, with Standard, Vegas, and None.

@@ -38,6 +38,7 @@ class Game {
             int waste_visible, int passes, int score);
 
   bool draw(bool force_one);
+  bool can_move(Place from, int index, Place to) const;
   bool move(Place from, int index, Place to);
   bool double_click(Place from, int index);
   bool undo();

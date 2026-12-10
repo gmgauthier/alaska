@@ -74,6 +74,12 @@ void Settings::load(const std::string& path)
   options = Options();
   have_vegas = false;
   vegas_score = 0;
+  have_size = false;
+  width = 0;
+  height = 0;
+  have_position = false;
+  x = 0;
+  y = 0;
 
   Glib::KeyFile kf;
   try {
@@ -113,6 +119,24 @@ void Settings::load(const std::string& path)
     have_vegas = true;
     vegas_score = saved;
   }
+
+  int wide = 0;
+  int high = 0;
+  if (parse_int(get_str(kf, "width"), wide) && parse_int(get_str(kf, "height"), high) &&
+      wide >= 480 && high >= 360 && wide <= 8000 && high <= 8000) {
+    have_size = true;
+    width = wide;
+    height = high;
+  }
+
+  int left = 0;
+  int top = 0;
+  if (parse_int(get_str(kf, "x"), left) && parse_int(get_str(kf, "y"), top) && left >= -8000 &&
+      left <= 16000 && top >= -8000 && top <= 16000) {
+    have_position = true;
+    x = left;
+    y = top;
+  }
 }
 
 void Settings::save(const std::string& path) const
@@ -138,6 +162,20 @@ void Settings::save(const std::string& path) const
     kf.set_integer(kGroup, "vegas_score", vegas_score);
   else
     kf.set_string(kGroup, "vegas_score", "");
+  if (have_size) {
+    kf.set_integer(kGroup, "width", width);
+    kf.set_integer(kGroup, "height", height);
+  } else {
+    kf.set_string(kGroup, "width", "");
+    kf.set_string(kGroup, "height", "");
+  }
+  if (have_position) {
+    kf.set_integer(kGroup, "x", x);
+    kf.set_integer(kGroup, "y", y);
+  } else {
+    kf.set_string(kGroup, "x", "");
+    kf.set_string(kGroup, "y", "");
+  }
 
   try {
     kf.save_to_file(file);
