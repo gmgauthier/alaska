@@ -10,7 +10,7 @@ Intended repos: https://gitea.scriptorium/gmgauthier/alaska (origin), https://gi
 
 ## Status (2026-12-10)
 
-**Specification.** This repository holds the plan. Source begins at M0. 1.0 is M0 through M4. Tag `v1.0.0` at M4. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
+**0.1.0** is the playable window (M0 and M1). Draw Three, drag, double-click, and one undo. Foundations are hearts, diamonds, clubs, spades from left to right. Deck, Options, and the status numbers are still ahead. `v1.0.0` stays the finished game, after M2 and M3. Next round is M2: Options, `alaska.ini`, Standard / Vegas / None, the clock, and Keep score. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
 
 The rules below are the Windows 3.1 game. The award table, the pass penalties, the Vegas ante, and the Options behaviour come from that game’s help. The face-up award, the 2-point clock, and the `700000 / seconds` bonus are the same game’s scoring as described with that help. A later program’s extra undo penalty stays out.
 
@@ -22,7 +22,7 @@ The rules below are the Windows 3.1 game. The award table, the pass penalties, t
 | Name | Alaska. Binary `alaska` |
 | Toolkit | C++17, gtkmm-3.0, GTK3 CSS, Meson (`warning_level=2`) |
 | Look | One decorated window. Felt table drawn by Cairo. Clearlooks-Phenix draws the menus and dialogs. The window manager draws the title bar |
-| Cards | Original faces and twelve original backs. Four backs animate, and only while Timed game is on |
+| Cards | Original faces. Twelve backs. Back 0 is the LCOS mark in brilliant blue `#0037E6`. The other backs are original. Four backs animate, and only while Timed game is on |
 | Play | Klondike as section 5. Draw One or Draw Three. One undo |
 | Score | Standard, Vegas, or None. Section 6 |
 | Files | No saved game. Config `~/.config/alaska/alaska.ini` |
@@ -46,8 +46,8 @@ Sideboard learns this app when a `.deb` exists. `sideboard.ini` in this repo is 
 - Devuan Excalibur / LCOS, XLibre, XFCE, Clearlooks-Phenix
 - No systemd, no PackageKit, no custom title bar, no daemon, no online account, no AI
 - Local ini only
-- Borrow the LCOS palette for chrome. The table is green felt. Do not use Bryan’s seal
-- Card faces and backs are drawn for Alaska. Susan Kare’s Solitaire drawings stay in Windows
+- Borrow the LCOS palette for chrome. The table is green felt. The LCOS mark is back 0 only. The window icon and About stay clear of it
+- Card faces, and the backs after back 0, are drawn for Alaska. Susan Kare’s Solitaire drawings stay in Windows
 - Ship `.deb`, source tarball, and AppImage at M4
 - Tests headless and offline. Lint covers `src/` only
 
@@ -106,7 +106,7 @@ One standard deck. Four suits. Ranks ace through king. Hearts and diamonds are r
 
 **Tableau.** Build down by rank, alternating colour. A face-up run may be picked up from any card in that run, and the cards above it move with it. An empty column takes a king, or a run that starts with a king.
 
-**Foundation.** Build up by suit from ace to king, one card at a time. A run never moves onto a foundation as a group.
+**Foundation.** Build up by suit from ace to king, one card at a time. The slots run hearts, diamonds, clubs, spades from left to right. An empty slot takes the ace of that suit. A run never moves onto a foundation as a group.
 
 **Waste.** The top waste card is the only waste card that can move.
 
@@ -192,9 +192,11 @@ Keep score is sensitive only while Vegas is selected.
 
 Confirming a change of Draw, Timed game, or Scoring deals a new game. Confirming a change of Status bar, Keep score, or Outline dragging leaves the cards where they are. Cancel leaves the game and the settings.
 
-**Defaults.** Draw Three. Standard. Timed game on. Status bar on. Outline dragging off. Keep score off. The first back.
+**Defaults.** Draw Three. Standard. Timed game on. Status bar on. Outline dragging off. Keep score off. Back 0.
 
 **Deck.** Twelve backs in a grid. The chosen back is marked. OK applies it to every face-down card, including a card already on the table. Cancel leaves the previous back.
+
+**Back 0.** `brand/backs/lcos.png`. The LCOS mark, white, centered on brilliant blue `#0037E6`. That blue starts from the neon in `LCOS-wallpaper1.jpg` and is darkened and pulled toward pure blue. The card is 500×700, a poker proportion, with an ice outer line and a deep inner line. The other eleven backs are still open.
 
 Four backs animate, and only while Timed game is on, and only on a face-down card that is sitting still:
 
@@ -247,7 +249,7 @@ Scaffold. Meson, `scripts/lint.sh`, the desktop file, the felt, seven columns, s
 
 ### M1 — Playable
 
-`Game` deals, draws, recycles, and moves, including double-click and the one undo slot. Draw Three is the hardcoded deal until Options exists. The waste fans three. A legal drag plays. An illegal drop puts the cards back. A win is detected and the table stops accepting moves. Headless tests cover the deal, a legal run, a king onto an empty column, a refused non-king, draw three, a recycle, undo of a move, and undo of a draw.
+In tree. `Game` deals, draws, recycles, and moves, including double-click and the one undo slot. Draw Three is the hardcoded deal until Options exists. The waste fans three. A legal drag plays. An illegal drop puts the cards back. A win is detected and the table stops accepting moves. Headless tests cover the deal, a legal run, a king onto an empty column, a refused non-king, draw three, a recycle, undo of a move, and undo of a draw.
 
 ### M2 — Scoring and options
 
@@ -255,11 +257,11 @@ The Options dialog, the ini, Standard, Vegas, and None, the clock, the status ba
 
 ### M3 — Table finish
 
-The Deck dialog and twelve backs. The four timed animations. Outline dragging. The bounce. The keyboard in section 4. The Ctrl+Alt+Shift draw. The window remembers size and position.
+The Deck dialog and the remaining eleven backs. Back 0 is already `brand/backs/lcos.png`. The four timed animations. Outline dragging. The bounce. The keyboard in section 4. The Ctrl+Alt+Shift draw. The window remembers size and position.
 
 ### M4 — Package
 
-`debian/`, `scripts/release.sh`, `INSTALL.md`. Tag `v1.0.0`. The release is a `.deb`, a source tarball, and an AppImage. README status becomes the release, with **Vended by Grok Build** already in place.
+`debian/`, `scripts/release.sh`, and `INSTALL.md` ship with 0.1.0 so the playable window has a `.deb`, a source tarball, and an AppImage. The finished tag is still `v1.0.0`, cut when M2 and M3 are in. README already carries **Vended by Grok Build**.
 
 ## 10. Parked
 
@@ -282,7 +284,7 @@ These are later Windows Solitaire features, or other solitaires. They are not 1.
 - Linking AisleRiot, or reading `cards.dll`
 - A custom title bar
 - Setting `GTK_THEME` when it is already set
-- Bryan’s seal
+- The LCOS mark on the window icon or About. It is back 0
 - A Standard score below 0
 - Charging a recycle of an empty waste
 - Counting a refused Vegas click as a pass
@@ -311,7 +313,17 @@ A pull request must pass **lint** before merge. CI runs `./scripts/lint.sh` (no 
 
 Do not pass `--fix` in CI. Do not merge a red PR.
 
-**Tests** are required when they exist (`meson test -C build`). M0’s gate is lint plus a clean compile plus a manual look at the empty table. From M1 on, the headless suite is part of the gate.
+**Tests** are part of the gate (`meson test -C build`). Each phase has a headless program, and it does not open a window:
+
+| Program | Phase | What it locks |
+|---|---|---|
+| `tests/test_m0_layout.cpp` | M0 | Seven columns, four foundations, stock left of the waste, card size, the 760-wide numbers |
+| `tests/test_m1_play.cpp` | M1 | Deal shape, a legal run, a king on an empty column, a refused non-king, draw three, recycle order, undo of a move, undo of a draw, double-click, a win that stops play |
+| `tests/test_m2_score.cpp` | M2 | Each award, the standard floor at 0, the Draw Three penalty on the recycle into pass 4, the Draw One penalty on every recycle, the Vegas pass stops, a refused Vegas click, the ante, Keep score, the clock, the timed bonus |
+| `tests/test_m3_options.cpp` | M3 | Ctrl+Alt+Shift draws one, a back change does not redeal, backs clamp to 0–11, outline / status / keep do not redeal |
+| `tests/test_m4_tree.cpp` | M4 | `VERSION` matches this tree, and the files already in it (including back 0). `debian/changelog` is checked only once that file exists |
+
+M0 still wants a look at the window. The M4 program passes before the packaging files exist.
 
 ### Semantic versioning
 
@@ -329,6 +341,6 @@ Then `./scripts/release.sh` produces `.deb`, tarball, and AppImage.
 | **MINOR** (`x.Y.0`) | New backward-compatible feature. |
 | **MAJOR** (`X.0.0`) | Breaking change: dropped ini keys, or removed play the release already taught. |
 
-The first tag is `v1.0.0`, at M4. Do not tag M0 through M3. While a version is `0.y.z`, a shipped patch or feature still bumps PATCH or MINOR this way. The Debian revision (`-1`, `-2`) is only for rebuilding the same upstream version with no source change.
+`v0.1.0` is the playable window (M0 and M1). `v1.0.0` is the finished game, after M2 and M3. While a version is `0.y.z`, a shipped patch or feature still bumps PATCH or MINOR this way. The Debian revision (`-1`, `-2`) is only for rebuilding the same upstream version with no source change.
 
 Do not push, open a pull request, tag, or install a deb unless asked.

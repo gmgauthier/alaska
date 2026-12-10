@@ -1,0 +1,25 @@
+Source: alaska
+Section: games
+Priority: optional
+Maintainer: Greg Gauthier <gmgauthier@protonmail.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ meson (>= 0.56),
+ ninja-build,
+ pkg-config,
+ g++,
+ libgtkmm-3.0-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/gmgauthier/alaska
+Vcs-Git: https://github.com/gmgauthier/alaska.git
+Vcs-Browser: https://github.com/gmgauthier/alaska
+Rules-Requires-Root: no
+
+Package: alaska
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends}
+Description: Klondike for The Lunduke Computer Operating System
+ Alaska is the Windows 3.1 Solitaire window: one deck, draw three,
+ drag, double-click, and one undo.
