@@ -10,11 +10,22 @@ LCOS itself: [https://github.com/BryanLunduke/LCOS](https://github.com/BryanLund
 
 ## Status
 
-**Specification.** No release yet. The specification and the M0–M4 milestone plan are in [DEVELOPMENT.md](DEVELOPMENT.md). The plan finishes at `v1.0.0`.
+**M0.** Empty felt, menus, Rules, and About. No release yet. The plan finishes at `v1.0.0`. See [DEVELOPMENT.md](DEVELOPMENT.md).
 
 | Doc | What |
 |---|---|
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Rules, scoring, window, and the M0–M4 milestone plan |
+
+## Build
+
+```
+sudo apt install build-essential meson ninja-build pkg-config g++ libgtkmm-3.0-dev clang-format cppcheck
+meson setup build
+meson compile -C build
+./build/alaska
+```
+
+PR lint gate: `./scripts/lint.sh` (CI runs this; no `--fix`). Format `src/` locally with `./scripts/lint.sh --fix`.
 
 ## License
 

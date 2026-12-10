@@ -10,7 +10,7 @@ Intended repos: https://gitea.scriptorium/gmgauthier/alaska (origin), https://gi
 
 ## Status (2026-12-10)
 
-**Specification.** This repository holds the plan. Source begins at M0. 1.0 is M0 through M4. Tag `v1.0.0` at M4. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
+**M0 in tree** on `feature/m0-window`. The window is the empty felt, the menus, Rules, and About. Deal redraws the frames. Undo, Deck, and Options are present and insensitive. No cards yet. 1.0 is still M0 through M4. Tag `v1.0.0` at M4. The suite copy is [../PRODUCT-BACKLOG.md](../PRODUCT-BACKLOG.md).
 
 The rules below are the Windows 3.1 game. The award table, the pass penalties, the Vegas ante, and the Options behaviour come from that game’s help. The face-up award, the 2-point clock, and the `700000 / seconds` bonus are the same game’s scoring as described with that help. A later program’s extra undo penalty stays out.
 
@@ -22,7 +22,7 @@ The rules below are the Windows 3.1 game. The award table, the pass penalties, t
 | Name | Alaska. Binary `alaska` |
 | Toolkit | C++17, gtkmm-3.0, GTK3 CSS, Meson (`warning_level=2`) |
 | Look | One decorated window. Felt table drawn by Cairo. Clearlooks-Phenix draws the menus and dialogs. The window manager draws the title bar |
-| Cards | Original faces and twelve original backs. Four backs animate, and only while Timed game is on |
+| Cards | Original faces. Twelve backs. Back 0 is the LCOS mark in brilliant blue `#0037E6`. The other backs are original. Four backs animate, and only while Timed game is on |
 | Play | Klondike as section 5. Draw One or Draw Three. One undo |
 | Score | Standard, Vegas, or None. Section 6 |
 | Files | No saved game. Config `~/.config/alaska/alaska.ini` |
@@ -46,8 +46,8 @@ Sideboard learns this app when a `.deb` exists. `sideboard.ini` in this repo is 
 - Devuan Excalibur / LCOS, XLibre, XFCE, Clearlooks-Phenix
 - No systemd, no PackageKit, no custom title bar, no daemon, no online account, no AI
 - Local ini only
-- Borrow the LCOS palette for chrome. The table is green felt. Do not use Bryan’s seal
-- Card faces and backs are drawn for Alaska. Susan Kare’s Solitaire drawings stay in Windows
+- Borrow the LCOS palette for chrome. The table is green felt. The LCOS mark is back 0 only. The window icon and About stay clear of it
+- Card faces, and the backs after back 0, are drawn for Alaska. Susan Kare’s Solitaire drawings stay in Windows
 - Ship `.deb`, source tarball, and AppImage at M4
 - Tests headless and offline. Lint covers `src/` only
 
@@ -192,9 +192,11 @@ Keep score is sensitive only while Vegas is selected.
 
 Confirming a change of Draw, Timed game, or Scoring deals a new game. Confirming a change of Status bar, Keep score, or Outline dragging leaves the cards where they are. Cancel leaves the game and the settings.
 
-**Defaults.** Draw Three. Standard. Timed game on. Status bar on. Outline dragging off. Keep score off. The first back.
+**Defaults.** Draw Three. Standard. Timed game on. Status bar on. Outline dragging off. Keep score off. Back 0.
 
 **Deck.** Twelve backs in a grid. The chosen back is marked. OK applies it to every face-down card, including a card already on the table. Cancel leaves the previous back.
+
+**Back 0.** `brand/backs/lcos.png`. The LCOS mark, white, centered on brilliant blue `#0037E6`. That blue starts from the neon in `LCOS-wallpaper1.jpg` and is darkened and pulled toward pure blue. The card is 500×700, a poker proportion, with an ice outer line and a deep inner line. The other eleven backs are still open.
 
 Four backs animate, and only while Timed game is on, and only on a face-down card that is sitting still:
 
@@ -255,7 +257,7 @@ The Options dialog, the ini, Standard, Vegas, and None, the clock, the status ba
 
 ### M3 — Table finish
 
-The Deck dialog and twelve backs. The four timed animations. Outline dragging. The bounce. The keyboard in section 4. The Ctrl+Alt+Shift draw. The window remembers size and position.
+The Deck dialog and the remaining eleven backs. Back 0 is already `brand/backs/lcos.png`. The four timed animations. Outline dragging. The bounce. The keyboard in section 4. The Ctrl+Alt+Shift draw. The window remembers size and position.
 
 ### M4 — Package
 
@@ -282,7 +284,7 @@ These are later Windows Solitaire features, or other solitaires. They are not 1.
 - Linking AisleRiot, or reading `cards.dll`
 - A custom title bar
 - Setting `GTK_THEME` when it is already set
-- Bryan’s seal
+- The LCOS mark on the window icon or About. It is back 0
 - A Standard score below 0
 - Charging a recycle of an empty waste
 - Counting a refused Vegas click as a pass
