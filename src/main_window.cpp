@@ -2,12 +2,36 @@
 
 #include "main_window.hpp"
 #include "about_dialog.hpp"
+#include "options_dialog.hpp"
 #include "paths.hpp"
 #include "rules_dialog.hpp"
 
 #include <iostream>
+#include <string>
 
 namespace alaska {
+namespace {
+
+std::string score_text(const Options& options, int score)
+{
+  if (options.scoring == Scoring::None)
+    return "Score:";
+  if (options.scoring == Scoring::Vegas) {
+    if (score < 0)
+      return "Score: -$" + std::to_string(-score);
+    return "Score: $" + std::to_string(score);
+  }
+  return "Score: " + std::to_string(score);
+}
+
+std::string time_text(const Options& options, int seconds)
+{
+  if (!options.timed)
+    return "Time:";
+  return "Time: " + std::to_string(seconds);
+}
+
+}  // namespace
 
 MainWindow::MainWindow()
 {
@@ -19,11 +43,10 @@ MainWindow::MainWindow()
   accel_ = Gtk::AccelGroup::create();
   add_accel_group(accel_);
 
+  settings_.load();
   load_css();
   build_menu();
 
-  score_.set_text("Score:");
-  time_.set_text("Time:");
   score_.set_margin_start(10);
   score_.set_margin_top(4);
   score_.set_margin_bottom(4);
@@ -35,10 +58,13 @@ MainWindow::MainWindow()
 
   root_.pack_start(menubar_, Gtk::PACK_SHRINK);
   root_.pack_start(table_, Gtk::PACK_EXPAND_WIDGET);
-  root_.pack_start(*Gtk::manage(new Gtk::Separator(Gtk::ORIENTATION_HORIZONTAL)), Gtk::PACK_SHRINK);
+  root_.pack_start(status_rule_, Gtk::PACK_SHRINK);
   root_.pack_start(status_, Gtk::PACK_SHRINK);
   add(root_);
+
+  table_.start(settings_.options, settings_.have_vegas, settings_.vegas_score);
   show_all();
+  refresh_status();
 }
 
 void MainWindow::load_css()
@@ -82,10 +108,10 @@ void MainWindow::build_menu()
   add_item(*game, "_Deal", sigc::mem_fun(*this, &MainWindow::on_deal));
   undo_ = add_item(*game, "_Undo", sigc::mem_fun(*this, &MainWindow::on_undo));
   undo_->set_sensitive(table_.can_undo());
-  table_.signal_changed().connect(sigc::mem_fun(*this, &MainWindow::refresh_undo));
+  table_.signal_changed().connect(sigc::mem_fun(*this, &MainWindow::on_table_changed));
   game->append(*Gtk::manage(new Gtk::SeparatorMenuItem()));
   add_item(*game, "_Deck…", [] {})->set_sensitive(false);
-  add_item(*game, "_Options…", [] {})->set_sensitive(false);
+  add_item(*game, "_Options…", sigc::mem_fun(*this, &MainWindow::on_options));
   game->append(*Gtk::manage(new Gtk::SeparatorMenuItem()));
   add_item(*game, "E_xit", sigc::mem_fun(*this, &MainWindow::on_quit));
   add_menu("_Game", *game);
@@ -107,10 +133,73 @@ void MainWindow::on_undo()
   table_.undo();
 }
 
+void MainWindow::on_options()
+{
+  Options next = table_.options();
+  OptionsDialog dialog(*this, next);
+  if (!dialog.edit(next))
+    return;
+  table_.apply_options(next);
+  persist();
+}
+
+void MainWindow::on_table_changed()
+{
+  refresh_undo();
+  refresh_status();
+  if (table_.clock_running()) {
+    if (!timer_.connected())
+      timer_ =
+          Glib::signal_timeout().connect_seconds(sigc::mem_fun(*this, &MainWindow::on_tick), 1);
+  } else if (timer_.connected()) {
+    timer_.disconnect();
+  }
+  const Options& options = table_.options();
+  if (options.scoring == Scoring::Vegas && options.keep_score &&
+      !(settings_.have_vegas && settings_.vegas_score == table_.score() &&
+        settings_.options.keep_score && settings_.options.scoring == Scoring::Vegas))
+    persist();
+}
+
 void MainWindow::refresh_undo()
 {
   if (undo_ != nullptr)
     undo_->set_sensitive(table_.can_undo());
+}
+
+void MainWindow::refresh_status()
+{
+  const Options& options = table_.options();
+  score_.set_text(score_text(options, table_.score()));
+  time_.set_text(time_text(options, table_.seconds()));
+  if (options.status_bar) {
+    status_rule_.show();
+    status_.show();
+  } else {
+    status_rule_.hide();
+    status_.hide();
+  }
+}
+
+void MainWindow::persist()
+{
+  settings_.options = table_.options();
+  if (settings_.options.scoring == Scoring::Vegas && settings_.options.keep_score) {
+    settings_.have_vegas = true;
+    settings_.vegas_score = table_.score();
+  } else {
+    settings_.have_vegas = false;
+    settings_.vegas_score = 0;
+  }
+  settings_.save();
+}
+
+bool MainWindow::on_tick()
+{
+  if (!table_.clock_running())
+    return false;
+  table_.tick();
+  return table_.clock_running();
 }
 
 void MainWindow::on_quit()

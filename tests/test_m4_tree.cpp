@@ -25,7 +25,7 @@ std::string read_all(const std::string& path)
 
 int main()
 {
-  CHECK(std::string(VERSION) == "0.1.0");
+  CHECK(std::string(VERSION) == "0.2.0");
   CHECK(std::string(APP_ID) == "org.gmgauthier.Alaska");
 
   const std::string root = SOURCE_ROOT;
@@ -34,6 +34,8 @@ int main()
   CHECK(regular_file(root + "/UNLICENSE"));
   CHECK(regular_file(root + "/data/alaska.desktop"));
   CHECK(regular_file(root + "/brand/backs/lcos.png"));
+  CHECK(regular_file(root + "/src/options_dialog.cpp"));
+  CHECK(regular_file(root + "/src/settings.cpp"));
 
   const std::string changelog = root + "/debian/changelog";
   if (regular_file(changelog))

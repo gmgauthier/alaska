@@ -1,3 +1,10 @@
+alaska (0.2.0-1) unstable; urgency=medium
+
+  * Options, the score, and the clock, with Standard, Vegas, and None.
+  * Playing the last card of a waste fan uncovers the card underneath.
+
+ -- Greg Gauthier <gmgauthier@protonmail.com>  Thu, 10 Dec 2026 22:07:39 +0000
+
 alaska (0.1.0-1) unstable; urgency=medium
 
   * Playable Klondike window: deal, draw three, drag, double-click, and one undo.

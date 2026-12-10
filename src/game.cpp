@@ -289,8 +289,12 @@ bool Game::move(Place from, int index, Place to)
   const Snapshot before = capture();
   std::vector<Card> moving(src.begin() + index, src.end());
   src.erase(src.begin() + index, src.end());
-  if (from.where == Where::Waste)
+  if (from.where == Where::Waste) {
     waste_visible_ = std::max(0, waste_visible_ - 1);
+    // The fan is gone, but older waste cards are still there. Show that top card.
+    if (waste_visible_ == 0 && !waste_.empty())
+      waste_visible_ = 1;
+  }
 
   bool flipped = false;
   if (from.where == Where::Column && !src.empty() && !src.back().up) {
@@ -362,7 +366,7 @@ void Game::tick()
     add_score(-2);
 }
 
-void Game::set_options(const Options& next)
+void Game::set_options(const Options& next, bool deal_now)
 {
   Options incoming = next;
   if (incoming.back < 0 || incoming.back > 11)
@@ -372,8 +376,14 @@ void Game::set_options(const Options& next)
   if (options_.scoring == Scoring::Vegas && incoming.scoring != Scoring::Vegas)
     have_vegas_ = false;
   options_ = incoming;
-  if (redeal)
+  if (redeal && deal_now)
     deal(next_seed_);
+}
+
+void Game::restore_vegas(int score)
+{
+  score_ = score;
+  have_vegas_ = true;
 }
 
 void Game::set_back(int back)

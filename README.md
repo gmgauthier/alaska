@@ -10,7 +10,7 @@ LCOS itself: [https://github.com/BryanLunduke/LCOS](https://github.com/BryanLund
 
 ## Status
 
-**0.1.0.** The felt deals and plays. Deck, Options, and the status numbers are the next round. The finished release is `v1.0.0`. See [DEVELOPMENT.md](DEVELOPMENT.md) and [INSTALL.md](INSTALL.md).
+**0.2.0** adds Options, the score, and the clock. Deck is the next round. The finished release is `v1.0.0`. See [DEVELOPMENT.md](DEVELOPMENT.md) and [INSTALL.md](INSTALL.md).
 
 | Doc | What |
 |---|---|

@@ -299,5 +299,102 @@ int main()
     CHECK(!game.can_undo());
   }
 
+  {
+    Piles piles;
+    piles.waste.push_back(alaska::card(Suit::Spades, Rank::King, true));
+    piles.waste.push_back(alaska::card(Suit::Hearts, Rank::Ace, true));
+    piles.waste.push_back(alaska::card(Suit::Spades, Rank::Two, true));
+    piles.waste.push_back(alaska::card(Suit::Diamonds, Rank::Three, true));
+    piles.columns[0].push_back(alaska::card(Suit::Clubs, Rank::Four, true));
+    alaska::Game game;
+    alaska_test::load(game, piles, 3, 0, 0);
+    CHECK(game.move(Place{Where::Waste, 0}, 3, Place{Where::Column, 0}));
+    CHECK(game.waste_visible() == 2);
+    CHECK(game.move(Place{Where::Waste, 0}, 2, Place{Where::Column, 0}));
+    CHECK(game.waste_visible() == 1);
+    CHECK(game.move(Place{Where::Waste, 0}, 1, Place{Where::Column, 0}));
+    CHECK(game.waste().size() == 1);
+    CHECK(game.waste().back() == alaska::card(Suit::Spades, Rank::King));
+    CHECK(game.waste_visible() == 1);
+    CHECK(game.move(Place{Where::Waste, 0}, 0, Place{Where::Column, 1}));
+    CHECK(game.waste().empty());
+    CHECK(game.waste_visible() == 0);
+  }
+
+  {
+    Piles piles;
+    piles.waste.push_back(alaska::card(Suit::Spades, Rank::King, true));
+    piles.waste.push_back(alaska::card(Suit::Clubs, Rank::Ace, true));
+    piles.waste.push_back(alaska::card(Suit::Hearts, Rank::Two, true));
+    piles.columns[0].push_back(alaska::card(Suit::Clubs, Rank::Three, true));
+    alaska::Game game;
+    alaska_test::load(game, piles, 2, 0, 0);
+    CHECK(game.move(Place{Where::Waste, 0}, 2, Place{Where::Column, 0}));
+    CHECK(game.move(Place{Where::Waste, 0}, 1, Place{Where::Column, 0}));
+    CHECK(game.waste().size() == 1);
+    CHECK(game.waste_visible() == 1);
+    CHECK(game.undo());
+    CHECK(game.waste().size() == 2);
+    CHECK(game.waste().back() == alaska::card(Suit::Clubs, Rank::Ace));
+    CHECK(game.waste_visible() == 1);
+    CHECK(game.column(0).back() == alaska::card(Suit::Hearts, Rank::Two));
+  }
+
+  {
+    Piles piles;
+    piles.waste.push_back(alaska::card(Suit::Spades, Rank::King, true));
+    piles.waste.push_back(alaska::card(Suit::Hearts, Rank::Ace, true));
+    piles.waste.push_back(alaska::card(Suit::Spades, Rank::Two, true));
+    piles.waste.push_back(alaska::card(Suit::Diamonds, Rank::Three, true));
+    piles.columns[0].push_back(alaska::card(Suit::Clubs, Rank::Four, true));
+    piles.stock.push_back(alaska::card(Suit::Hearts, Rank::Five));
+    piles.stock.push_back(alaska::card(Suit::Clubs, Rank::Six));
+    piles.stock.push_back(alaska::card(Suit::Diamonds, Rank::Seven));
+    alaska::Game game;
+    alaska_test::load(game, piles, 3, 0, 0);
+    CHECK(game.move(Place{Where::Waste, 0}, 3, Place{Where::Column, 0}));
+    CHECK(game.move(Place{Where::Waste, 0}, 2, Place{Where::Column, 0}));
+    CHECK(game.move(Place{Where::Waste, 0}, 1, Place{Where::Column, 0}));
+    CHECK(game.waste_visible() == 1);
+    CHECK(game.draw(false));
+    CHECK(game.waste().size() == 4);
+    CHECK(game.waste_visible() == 3);
+    CHECK(game.waste().back() == alaska::card(Suit::Hearts, Rank::Five));
+    CHECK(game.stock().empty());
+  }
+
+  {
+    Piles piles;
+    piles.waste.push_back(alaska::card(Suit::Spades, Rank::King, true));
+    piles.waste.push_back(alaska::card(Suit::Hearts, Rank::Ace, true));
+    piles.waste.push_back(alaska::card(Suit::Spades, Rank::Two, true));
+    alaska::Game game;
+    alaska_test::load(game, piles, 1, 0, 0);
+    CHECK(game.draw(false));
+    CHECK(game.waste().empty());
+    CHECK(game.waste_visible() == 0);
+    CHECK(game.stock().size() == 3);
+    CHECK(game.stock().back() == alaska::card(Suit::Spades, Rank::King));
+    CHECK(game.passes() == 0);
+  }
+
+  {
+    Piles piles;
+    piles.waste.push_back(alaska::card(Suit::Spades, Rank::King, true));
+    piles.waste.push_back(alaska::card(Suit::Hearts, Rank::Ace, true));
+    piles.columns[0].push_back(alaska::card(Suit::Clubs, Rank::Two, true));
+    alaska::Game hidden;
+    alaska_test::load(hidden, piles, 0, 0, 0);
+    CHECK(!hidden.move(Place{Where::Waste, 0}, 1, Place{Where::Column, 0}));
+    CHECK(hidden.waste().size() == 2);
+    CHECK(hidden.waste_visible() == 0);
+    alaska::Game showing;
+    alaska_test::load(showing, piles, 1, 0, 0);
+    CHECK(showing.move(Place{Where::Waste, 0}, 1, Place{Where::Column, 0}));
+    CHECK(showing.waste().size() == 1);
+    CHECK(showing.waste_visible() == 1);
+    CHECK(showing.waste().back() == alaska::card(Suit::Spades, Rank::King));
+  }
+
   return suite_test::done("m1-play");
 }
